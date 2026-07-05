@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: mt-postgres
+    environment:
+      POSTGRES_DB: medievaltrading
+      POSTGRES_USER: medieval
+      POSTGRES_PASSWORD: medieval
+    ports:
+      - "5432:5432"
+    volumes:
+      - mt-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U medieval -d medievaltrading" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: mt-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  mt-pgdata:
